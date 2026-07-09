@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ forum_title or "SeedableForum" }}{% if title %} · {{ title }}{% endif %}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { font-family: -apple-system, Segoe UI, Roboto, sans-serif; max-width: 760px;
+           margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: baseline;
+              border-bottom: 1px solid #8884; padding-bottom: .75rem; margin-bottom: 1.5rem; }
+    header h1 { font-size: 1.25rem; margin: 0; }
+    nav a { margin-left: 1rem; text-decoration: none; }
+    .flash { background: #ffedcc; border: 1px solid #e0a951; padding: .5rem .75rem;
+              border-radius: 6px; margin-bottom: 1rem; }
+    .flash.error { background: #ffdede; border-color: #d66; }
+    .card { border: 1px solid #8884; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .card a { text-decoration: none; font-weight: 600; }
+    .meta { color: #888; font-size: .85rem; }
+    .msg { border-left: 3px solid #8884; padding: .4rem .8rem; margin: .6rem 0; }
+    .msg .who { font-weight: 600; }
+    input, textarea, select, button { font: inherit; padding: .5rem; margin: .3rem 0;
+              width: 100%; box-sizing: border-box; }
+    button { cursor: pointer; width: auto; padding: .5rem 1.2rem; }
+    form { margin-bottom: 1rem; }
+    .row { display: flex; gap: .5rem; }
+    .row > * { flex: 1; }
+    .ref { font-size: .8rem; color: #888; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="{{ url_for('dashboard') }}" style="text-decoration:none;color:inherit;">{{ forum_title or "SeedableForum" }}</a></h1>
+    <nav>
+      {% if session_user %}
+        <span class="meta">{{ session_user.display_name }} ({{ session_user.role }})</span>
+        <a href="{{ url_for('account') }}">account</a>
+        <a href="{{ url_for('logout') }}">logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in messages %}
+      <div class="flash {{ category }}">{{ msg }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

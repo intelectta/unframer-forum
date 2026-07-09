@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Chats</h2>
+{% if perms.can_create_chats %}
+<form method="post" action="{{ url_for('new_chat') }}">
+  <div class="row">
+    <input type="text" name="title" placeholder="New chat title" required>
+    <button type="submit" style="width:auto;">Start chat</button>
+  </div>
+</form>
+{% endif %}
+{% for chat in chats %}
+  <div class="card">
+    <a href="{{ url_for('view_chat', chat_id=chat.chat_id) }}">{{ chat.title }}</a>
+    <div class="meta">updated {{ chat.updated_at }} · {{ chat.referenced_sources|length }} source(s) cited</div>
+  </div>
+{% else %}
+  <p class="meta">No chats yet.</p>
+{% endfor %}
+
+<h2>Sources</h2>
+{% if perms.can_upload_sources %}
+<form method="post" action="{{ url_for('new_source') }}" enctype="multipart/form-data">
+  <div class="row">
+    <input type="text" name="title" placeholder="Source title" required>
+    <select name="type">
+      <option value="pdf">pdf</option>
+      <option value="docx">docx</option>
+      <option value="md">md</option>
+      <option value="txt">txt</option>
+      <option value="url">url</option>
+      <option value="other">other</option>
+    </select>
+  </div>
+  <input type="file" name="file">
+  <input type="text" name="url" placeholder="or external URL instead of a file">
+  <button type="submit" style="width:auto;">Add source</button>
+</form>
+{% endif %}
+{% for src in sources %}
+  <div class="card">
+    <a href="{{ url_for('view_source', source_id=src.source_id) }}">{{ src.title }}</a>
+    <div class="meta">{{ src.type }} · {{ src.storage }} · uploaded {{ src.created_at }}</div>
+  </div>
+{% else %}
+  <p class="meta">No sources yet.</p>
+{% endfor %}
+{% endblock %}

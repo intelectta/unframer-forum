@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('dashboard') }}">&larr; back</a></p>
+<h2>{{ source.title }}</h2>
+<p class="meta">{{ source.type }} · uploaded by {{ user_names.get(source.uploaded_by, source.uploaded_by) }} on {{ source.created_at }}</p>
+
+{% if source.storage == "internal" %}
+  <p><a href="{{ url_for('download_source', source_id=source.source_id) }}">Download file</a></p>
+{% elif source.url %}
+  <p><a href="{{ source.url }}" target="_blank" rel="noopener">Open external link</a></p>
+{% endif %}
+
+<h3>Comments</h3>
+{% for c in comments %}
+  <div class="msg">
+    <div class="who">{{ user_names.get(c.author_id, c.author_id) }} <span class="meta">{{ c.created_at }}</span></div>
+    <div>{{ c.body }}</div>
+  </div>
+{% else %}
+  <p class="meta">No comments yet.</p>
+{% endfor %}
+
+{% if perms.can_comment %}
+<form method="post" action="{{ url_for('post_comment', source_id=source.source_id) }}">
+  <textarea name="body" rows="3" placeholder="Add a comment..." required></textarea>
+  <button type="submit" style="width:auto;">Comment</button>
+</form>
+{% endif %}
+{% endblock %}

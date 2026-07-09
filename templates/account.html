@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('dashboard') }}">&larr; back</a></p>
+<h2>Account</h2>
+<p><strong>{{ user.display_name }}</strong> — {{ user.role }}<br>
+<span class="meta">email: {{ user.email or "—" }} · whatsapp: {{ user.whatsapp or "—" }}</span></p>
+
+<h3>Change login</h3>
+<form method="post" action="{{ url_for('change_login') }}">
+  <label>New email</label>
+  <input type="email" name="new_email" placeholder="leave blank to keep current">
+  <label>New WhatsApp</label>
+  <input type="text" name="new_whatsapp" placeholder="leave blank to keep current">
+  <button type="submit" style="width:auto;">Update login</button>
+</form>
+
+<h3>Change password</h3>
+<form method="post" action="{{ url_for('change_password') }}">
+  <label>New password</label>
+  <input type="password" name="new_password" required minlength="6">
+  <button type="submit" style="width:auto;">Update password</button>
+</form>
+{% endblock %}

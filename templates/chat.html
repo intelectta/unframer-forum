@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<p><a href="{{ url_for('dashboard') }}">&larr; back</a></p>
+<h2>{{ chat.title }}</h2>
+
+{% for m in chat.messages %}
+  <div class="msg">
+    <div class="who">{{ user_names.get(m.author_id, m.author_id) }} <span class="meta">{{ m.created_at }}</span></div>
+    <div>{{ m.body }}</div>
+    {% for ref in m.references %}
+      <div class="ref">cites {{ ref.source_id }}{% if ref.location %} ({{ ref.location }}){% endif %}</div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="meta">No messages yet.</p>
+{% endfor %}
+
+{% if perms.can_create_chats %}
+<form method="post" action="{{ url_for('post_message', chat_id=chat.chat_id) }}">
+  <textarea name="body" rows="3" placeholder="Write a message..." required></textarea>
+  <label>Cite a source (optional)</label>
+  <select name="source_id">
+    <option value="">— none —</option>
+    {% for src in sources %}
+      <option value="{{ src.source_id }}">{{ src.title }}</option>
+    {% endfor %}
+  </select>
+  <input type="text" name="location" placeholder="e.g. page 12 (optional)">
+  <button type="submit" style="width:auto;">Post</button>
+</form>
+{% endif %}
+{% endblock %}

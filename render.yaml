@@ -1,0 +1,41 @@
+services:
+  - type: web
+    name: unframer-forum
+    env: python
+    plan: free              # no persistent disk, no Shell access - see WARNING below
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FORUM_PACKAGE_PATH
+        value: my_forum.sfpkg
+      - key: BACKUP_ROOT
+        value: backups
+      - key: FORUM_TITLE
+        value: unFramer_Forum
+      - key: FORUM_ADMIN_EMAIL
+        value: admin@example.com
+      - key: FORUM_ADMIN_PASSWORD
+        generateValue: true    # Render generates a random password - view it in
+                                 # Dashboard > Environment after first deploy, use
+                                 # it with FORUM_ADMIN_EMAIL above to log in.
+
+# WARNING - free plan has no persistent disk and no Shell access:
+#   - my_forum.sfpkg lives in the container's ephemeral filesystem.
+#   - app.py auto-creates it (with the admin above, password pre-set)
+#     on every process start, so no manual bootstrap step is needed here.
+#   - BUT every deploy, restart, or free-tier spin-down still wipes all
+#     data - members, chats, sources, invitations, everything - and a
+#     fresh empty forum gets created on the next request/restart.
+#   - Treat this as a throwaway test environment, not a real forum.
+#
+# To upgrade later: change `plan: free` to `plan: starter`, add:
+#   disk:
+#     name: forum-data
+#     mountPath: /var/data
+#     sizeGB: 1
+# and change FORUM_PACKAGE_PATH to /var/data/my_forum.sfpkg and
+# BACKUP_ROOT to /var/data/backups. Then push and re-sync the Blueprint
+# in Render (requires a card on file) - data will persist from then on.

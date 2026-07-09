@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Log in</h2>
+<form method="post" action="{{ url_for('login') }}">
+  <label>Email</label>
+  <input type="email" name="email" required>
+  <label>Password</label>
+  <input type="password" name="password" required>
+  <button type="submit">Log in</button>
+</form>
+
+<h2>First time here? Accept your invitation</h2>
+<p class="meta">Use the invitation ID and token you received by email/WhatsApp, and set a password.</p>
+<form method="post" action="{{ url_for('accept_invite') }}">
+  <label>Invitation ID</label>
+  <input type="text" name="invitation_id" required>
+  <label>Invitation token</label>
+  <input type="text" name="token" required>
+  <label>Choose a password</label>
+  <input type="password" name="password" required minlength="6">
+  <button type="submit">Accept invitation &amp; join</button>
+</form>
+{% endblock %}

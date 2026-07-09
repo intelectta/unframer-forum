@@ -1,0 +1,45 @@
+{
+  "title": "Ethics Reading Circle",
+  "description": "A private forum for reading, discussion, and source sharing.",
+  "admin_email": "admin@example.com",
+  "admin_display_name": "Forum Admin",
+  "language": "en",
+
+  "target_url": "https://forum.example.org",
+  "platform": "sd_native",
+  "host_login_type": "api_key",
+
+  "membership_mode": "closed",
+  "invitation_control": "admin_only",
+  "allow_member_invites": false,
+
+  "public_view": false,
+  "listed": false,
+
+  "invite_list": [
+    { "name": "John Example", "email": "john@example.com", "role": "member" },
+    { "name": "Maria Silva", "whatsapp": "+5551888888888", "role": "member" }
+  ],
+
+  "feature_overrides": {
+    "comments": true,
+    "source_library": true,
+    "auto_backup": true,
+    "member_invitations": false
+  },
+
+  "backup_overrides": {
+    "backup_frequency": "daily",
+    "retain_last": 14,
+    "destinations": ["local"]
+  },
+
+  "reseed_overrides": {
+    "failure_triggers": {
+      "forum_unreachable": true,
+      "database_corruption": true,
+      "manual_reseed": true
+    },
+    "default_reseed_mode": "local_restore"
+  }
+}
